@@ -21,8 +21,8 @@ COPY app/ ./app/
 COPY routers/ ./routers/
 COPY utils/ ./utils/
 
-# Create directory for keys
-RUN mkdir -p ./支付宝AI收
+# Create directory for keys (if using file-based keys)
+RUN mkdir -p ./keys
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1
@@ -31,5 +31,5 @@ ENV PORT=8000
 # Expose port
 EXPOSE 8000
 
-# Run the application
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Run the application (support PORT env var for Zeabur/Render)
+CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}"]
